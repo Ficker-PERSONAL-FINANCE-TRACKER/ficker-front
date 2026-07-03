@@ -45,9 +45,9 @@ const PCT = Math.round((REAL / PLANNED) * 100);
 
 const card: React.CSSProperties = {
   background: colors.white,
-  borderRadius: radius.md,
+  borderRadius: 18,
   boxShadow: shadow.card,
-  border: `1px solid ${colors.line}`,
+  border: "1px solid rgba(17,20,45,0.035)",
   fontFamily: FONT,
 };
 const cardLabel: React.CSSProperties = { fontSize: 13, color: colors.muted, display: "flex", alignItems: "center", gap: 6, marginBottom: 4 };

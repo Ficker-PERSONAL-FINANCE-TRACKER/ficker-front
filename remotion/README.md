@@ -27,33 +27,43 @@ Render de um frame estático (revisar uma cena):
 npx remotion still remotion/src/index.ts FickerPromo out/frame.png --frame=209
 ```
 
-## Roteiro (~1:33 — walkthrough pelas telas reais)
+## Roteiro (~1:35 — câmera contínua + walkthrough)
 
-Cada tela é uma página REAL do app (sidebar `CustomMenu` de verdade com o item correto
-ativo + o conteúdo idêntico ao sistema) + um `Callout` explicando.
+Abertura → **câmera navegando o painel** (uma cena só, sem cortes) → walkthrough pelas telas reais.
+Cada página tem a sidebar `CustomMenu` de verdade com o item correto ativo + um `Callout`.
 
-| # | Cena | Tela real |
+| # | Bloco | Conteúdo |
 |---|------|-----------|
 | 1–2 | Abertura + Headline | custom |
-| 3 | **Início** (painel) | `RealDashboardBody` (Ações rápidas, Saldo, Teto, Objetivos, Cartões, Categorias, Transações) |
+| 3 | **Painel + câmera contínua** (`SceneDashboardTour`) | Início → Ações → Saldo → Teto → Objetivos → Cartões, em pan/zoom fluido |
 | 4 | **Entradas** | tabela (busca, Nova entrada, Filtrar, paginação) |
-| 5 | **Adicionar transação** | modal antd `Form` + `currencyFormatter` real |
+| 5 | **Adicionar transação** | modal antd `Form` + `currencyFormatter` |
 | 6 | **Análises** | tabs + 4 métricas + `PlannedSpendingByRealSpendingChart` + evolução |
 | 7 | **Meus cartões** | cartões reais (fatura, vencimento, bandeira) |
 | 8 | **Integrações** | cards Telegram/WhatsApp + modal com **QR Code** |
 | 9 | **Objetivos** | metas com `Progress` + aporte mensal |
-| 10 | **Teto de gastos** | cartões de categoria com consumo (verde/amarelo/vermelho) |
-| 11 | **LGPD / seus dados** | menu 3 pontinhos (Exportar Dados / Excluir conta) |
+| 10 | **Teto de gastos** | cartões de categoria (verde/amarelo/vermelho) |
+| 11 | **LGPD** | menu 3 pontinhos (Exportar Dados / Excluir conta) |
 | 12–13 | Frase de valor + CTA | custom |
 
-Cada item do menu é destacado corretamente porque o shim de `usePathname` lê
-`globalThis.__fickerPath`, definido por `RealShell` (`pathname="/analysis"` etc.).
+### Câmera contínua sem cortes nem tremor
+`SceneDashboardTour` é **uma única cena**: renderiza o painel em **2x** (`HomeStill` →
+`public/dash-hires.png`, 3840×2160) e move uma "câmera" por *keyframes* (posição + zoom), com
+`Easing.inOut` (aceleração/desaceleração naturais). Como é **pan/zoom sobre um raster**, é estável
+frame a frame (0 px de diferença no *dwell*) e nítido por ser 2x; um clamp garante que a imagem
+**sempre cobre a tela** (nunca abre vazio / não quebra o layout). Os *callouts* aparecem no *dwell*
+de cada card e somem durante o movimento — sem reaparecimento de tela.
 
-### Estabilidade (sem "tremor")
-Animações de terceiros não sincronizam com os frames do Remotion e causavam tremor. Corrigido:
-- **framer-motion** (alerta "Tudo certo"): `MotionConfig transition={{duration:0}}` em `AntdProviders` → estado final imediato.
-- **recharts**: gráficos com tamanho fixo (`AreaChart width/height`, sem `ResponsiveContainer`) e `isAnimationActive={false}`.
-- **sem zoom por `scale`**: as telas entram só com opacidade/translate (o `transform: scale` animado sobre texto/gráfico era a maior fonte de shimmer).
+> Para regerar o snapshot (após mexer no painel): `npx remotion still remotion/src/index.ts HomeStill public/dash-hires.png --frame=45 --scale=2`
+
+### Fidelidade visual
+Sombras em camadas (contato + difusa) nos cards, fundo mais separado (`colors.bg`), sidebar com leve
+sombra — profundidade/elevação sem "chapar", preservando cores, cantos e hierarquia (ver `theme.ts`).
+
+### Estabilidade geral (sem "tremor")
+- **framer-motion** (alerta "Tudo certo"): `MotionConfig transition={{duration:0}}` em `AntdProviders`.
+- **recharts**: gráficos com tamanho fixo (sem `ResponsiveContainer`) e `isAnimationActive={false}`.
+- As telas (não-zoom) entram só com **opacidade/translate** — sem `transform: scale` animado sobre texto.
 
 ## Arquitetura da integração
 

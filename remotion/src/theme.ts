@@ -17,9 +17,9 @@ export const colors = {
 
   ink: "#11142D",
   muted: "#808191",
-  line: "#EFEFF4",
+  line: "#ECEDF3",
   card: "#FFFFFF",
-  bg: "#F8F9FA",
+  bg: "#EEF0F6",
   cream: "#F5F1E9",
   lavender: "#E9E4F7",
   white: "#FFFFFF",
@@ -38,10 +38,13 @@ export const radius = {
   pill: 999,
 } as const;
 
+// Sombras em camadas (contato + elevação difusa) para profundidade sem "chapar".
 export const shadow = {
-  soft: "0 12px 40px rgba(108, 93, 211, 0.14)",
-  card: "0 8px 30px rgba(17, 20, 45, 0.08)",
-  float: "0 30px 80px rgba(17, 20, 45, 0.18)",
+  soft: "0 12px 40px rgba(108, 93, 211, 0.16)",
+  card: "0 1px 2px rgba(17, 20, 45, 0.04), 0 6px 16px rgba(17, 20, 45, 0.06), 0 18px 40px rgba(17, 20, 45, 0.06)",
+  cardHover: "0 2px 4px rgba(17, 20, 45, 0.05), 0 12px 28px rgba(17, 20, 45, 0.10)",
+  sidebar: "0 0 60px rgba(17, 20, 45, 0.05)",
+  float: "0 24px 70px rgba(17, 20, 45, 0.22)",
 } as const;
 
 /** Formata número como moeda brasileira. */

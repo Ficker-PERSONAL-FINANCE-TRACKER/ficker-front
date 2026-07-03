@@ -29,8 +29,11 @@ export const RealShell: React.FC<{
   (globalThis as any).__fickerPath = pathname;
 
   return (
-    <div style={{ display: "flex", flexDirection: "row", height: "100%", background: "#f8f9fa", fontFamily: FONT }}>
-      <CustomMenu balance={balance} user={user} />
+    <div style={{ display: "flex", flexDirection: "row", height: "100%", background: colors.bg, fontFamily: FONT }}>
+      {/* sidebar real com uma leve sombra à direita para separar do fundo */}
+      <div style={{ position: "relative", zIndex: 3, boxShadow: "8px 0 28px rgba(17,20,45,0.05)" }}>
+        <CustomMenu balance={balance} user={user} />
+      </div>
       <div style={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column" }}>
         <div
           style={{
