@@ -4,7 +4,8 @@ import { Progress, Tag, Button } from "antd";
 import { PlusOutlined, EditOutlined, DeleteOutlined, GlobalOutlined, SafetyOutlined, CarOutlined } from "@ant-design/icons";
 import { AntdProviders } from "../components/AntdProviders";
 import { RealShell } from "../components/RealShell";
-import { PrimaryBtn, PageCallout, PageReveal } from "../components/PageBits";
+import { PrimaryBtn, PageReveal } from "../components/PageBits";
+import { HeadlineBeat } from "../components/HeadlineBeat";
 import { colors, radius, shadow } from "../theme";
 import { FONT } from "../fonts";
 
@@ -61,7 +62,7 @@ export const SceneObjetivosPage: React.FC = () => (
           </div>
         </PageReveal>
       </RealShell>
-      <PageCallout badge="OBJETIVOS" title="Transforme sonhos em metas" desc="Defina objetivos, acompanhe o progresso e veja quanto guardar por mês." />
+      <HeadlineBeat title="Transforme sonhos em metas" subtitle="Defina objetivos, acompanhe o progresso e veja quanto guardar por mês." accentFrom={2} />
     </AntdProviders>
   </AbsoluteFill>
 );

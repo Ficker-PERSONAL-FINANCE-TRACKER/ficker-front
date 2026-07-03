@@ -19,7 +19,7 @@ export const colors = {
   muted: "#808191",
   line: "#ECEDF3",
   card: "#FFFFFF",
-  bg: "#EEF0F6",
+  bg: "#F8F9FA",
   cream: "#F5F1E9",
   lavender: "#E9E4F7",
   white: "#FFFFFF",

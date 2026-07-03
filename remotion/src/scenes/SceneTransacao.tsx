@@ -6,6 +6,8 @@ import dayjs from "dayjs";
 import { currencyFormatter, currencyParser } from "@/utils/currencyFormatter";
 import { RealShell } from "../components/RealShell";
 import { AntdProviders } from "../components/AntdProviders";
+import { EntradasTable } from "../components/EntradasTable";
+import { SearchBox, PrimaryBtn, FilterBtn } from "../components/PageBits";
 import { Cursor } from "../components/Cursor";
 import { colors, radius, shadow } from "../theme";
 import { FONT } from "../fonts";
@@ -31,23 +33,20 @@ export const SceneTransacao: React.FC = () => {
   return (
     <AbsoluteFill>
       <AntdProviders>
-        <RealShell pathname="/EnterTransaction" title="Entradas">
-          <div style={{ opacity: 0.5 }}>
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} style={{ display: "flex", gap: 16, alignItems: "center", padding: "18px 0", borderBottom: `1px solid ${colors.line}` }}>
-                <div style={{ width: 44, height: 44, borderRadius: 12, background: colors.successBg }} />
-                <div style={{ flex: 1, height: 14, borderRadius: 7, background: "#eee" }} />
-                <div style={{ width: 120, height: 14, borderRadius: 7, background: colors.successBg }} />
-              </div>
-            ))}
-          </div>
+        {/* fundo real da tela de Entradas (histórico), visível atrás do modal */}
+        <RealShell
+          pathname="/EnterTransaction"
+          title="Entradas"
+          headerRight={<><SearchBox w={300} /><PrimaryBtn label="Nova entrada" /><FilterBtn /></>}
+        >
+          <EntradasTable />
         </RealShell>
 
-        {/* backdrop */}
-        <AbsoluteFill style={{ background: "rgba(17,20,45,0.35)", opacity: modalIn }} />
+        {/* backdrop — acima da sidebar (a sidebar fica por baixo, como no app real) */}
+        <AbsoluteFill style={{ background: "rgba(17,20,45,0.35)", opacity: modalIn, zIndex: 40 }} />
 
         {/* modal */}
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", zIndex: 50 }}>
           <div
             style={{
               width: 560,
@@ -97,7 +96,7 @@ export const SceneTransacao: React.FC = () => {
 
         {/* sucesso */}
         {success && (
-          <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", zIndex: 55 }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, transform: `scale(${successIn})`, opacity: successIn }}>
               <CheckCircleFilled style={{ fontSize: 120, color: colors.success }} />
               <div style={{ fontFamily: FONT, fontSize: 34, fontWeight: 800, color: colors.ink }}>Entrada adicionada!</div>

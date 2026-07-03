@@ -6,6 +6,7 @@ import { colors } from "./theme";
 
 // Beats abstratos
 import { Scene01Opening } from "./scenes/Scene01Opening";
+import { Scene02Intro } from "./scenes/Scene02Intro";
 import { Scene03Headline } from "./scenes/Scene03Headline";
 import { Scene13Keyword2 } from "./scenes/Scene13Keyword2";
 import { Scene15Outro } from "./scenes/Scene15Outro";
@@ -24,7 +25,8 @@ type SceneDef = { Comp: React.FC; d: number };
 
 // Roteiro (~1:35 @30fps): abertura → câmera contínua detalhando o painel → telas reais.
 const SCENES: SceneDef[] = [
-  { Comp: Scene01Opening, d: 80 }, //  Abertura
+  { Comp: Scene01Opening, d: 150 }, //  Abertura (logo + nome + tagline)
+  { Comp: Scene02Intro, d: 110 }, //  "Conheça o Ficker"
   { Comp: Scene03Headline, d: 100 }, //  Headline
   { Comp: SceneDashboardTour, d: 600 }, //  Painel + câmera contínua (Início, Ações, Saldo, Teto, Objetivos, Cartões)
   { Comp: SceneEntradas, d: 235 }, //  Entradas (tabela)

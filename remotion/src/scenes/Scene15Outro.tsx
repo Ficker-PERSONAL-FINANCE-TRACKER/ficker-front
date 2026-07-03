@@ -55,7 +55,6 @@ export const Scene15Outro: React.FC = () => {
           >
             Crie sua conta grátis
           </div>
-          <span style={{ fontFamily: FONT, fontSize: 28, fontWeight: 600, color: colors.muted }}>ficker.com.br</span>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

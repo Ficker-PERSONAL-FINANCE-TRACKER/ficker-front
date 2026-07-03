@@ -8,9 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "test": "jest",
-    "video:studio": "remotion studio remotion/src/index.ts",
-    "video:render": "remotion render remotion/src/index.ts FickerPromo out/ficker-promo.mp4",
-    "video:still": "remotion still remotion/src/index.ts"
+    "video:studio": "remotion studio remotion/src/index.ts --port=3334",
+    "video:render": "remotion render remotion/src/index.ts FickerPromo out/ficker-promo.mp4 --port=3333",
+    "video:still": "remotion still remotion/src/index.ts --port=3335"
   },
   "dependencies": {
     "@ant-design/cssinjs": "^1.16.2",

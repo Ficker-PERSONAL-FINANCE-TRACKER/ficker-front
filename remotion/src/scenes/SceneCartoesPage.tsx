@@ -4,7 +4,8 @@ import { Button } from "antd";
 import { EyeOutlined } from "@ant-design/icons";
 import { AntdProviders } from "../components/AntdProviders";
 import { RealShell } from "../components/RealShell";
-import { SearchBox, PrimaryBtn, FilterBtn, PageCallout, PageReveal } from "../components/PageBits";
+import { SearchBox, PrimaryBtn, FilterBtn, PageReveal } from "../components/PageBits";
+import { HeadlineBeat } from "../components/HeadlineBeat";
 import { colors, radius, shadow } from "../theme";
 import { FONT } from "../fonts";
 
@@ -59,7 +60,7 @@ export const SceneCartoesPage: React.FC = () => (
           </div>
         </PageReveal>
       </RealShell>
-      <PageCallout badge="MEUS CARTÕES" title="Todos os cartões num só lugar" desc="Acompanhe fatura, vencimento e gastos de cada cartão — e registre compras." />
+      <HeadlineBeat title="Todos os cartões num só lugar" subtitle="Acompanhe fatura, vencimento e gastos de cada cartão — e registre compras." accentFrom={3} />
     </AntdProviders>
   </AbsoluteFill>
 );

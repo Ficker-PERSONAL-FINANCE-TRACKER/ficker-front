@@ -1,30 +1,48 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid } from "recharts";
 import { RiseOutlined, FallOutlined, CalendarOutlined, WalletOutlined } from "@ant-design/icons";
-import PlannedSpendingByRealSpendingChartContainer from "@/components/PlannedSpendingByRealSppendingChartContainer";
+import PlannedSpendingByRealSpendingChartContainer, { FinanceDataPoint } from "@/components/PlannedSpendingByRealSppendingChartContainer";
+import AnalysesByMonthChartContainer, { IAnalysesByMonthChartContainer } from "@/components/AnalysesByMonthChartContainer";
+import ExpensesByCategoryChartContainer from "@/components/ExpensesByCategoryChartContainer";
+import PaymentMethodUsageChartContainer from "@/components/PaymentMethodUsageChartContainer";
 import { AntdProviders } from "../components/AntdProviders";
 import { RealShell } from "../components/RealShell";
-import { PeriodLabel, FilterBtn, PageCallout, PageReveal } from "../components/PageBits";
+import { PeriodLabel, FilterBtn, PageReveal } from "../components/PageBits";
+import { HeadlineBeat } from "../components/HeadlineBeat";
 import { colors, radius, shadow } from "../theme";
 import { FONT } from "../fonts";
 
 const brl = (v: number) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-const monthly = [
+// ----- dados mockados (mesmo formato consumido pelos componentes reais) -----
+const plannedVsReal: FinanceDataPoint[] = [
+  { name: "Abr", planejado: 3000, real: 2600, saldo: 400 },
+  { name: "Mai", planejado: 3200, real: 3300, saldo: -100 },
+  { name: "Jun", planejado: 3400, real: 2900, saldo: 500 },
+  { name: "Jul", planejado: 4300, real: 3140, saldo: 1160 },
+];
+const evolucao: IAnalysesByMonthChartContainer[] = [
   { mes: "Mar", saldo: 1200, gastoReal: 800, credito: 300 },
   { mes: "Abr", saldo: 1800, gastoReal: 1400, credito: 500 },
   { mes: "Mai", saldo: 2400, gastoReal: 1900, credito: 700 },
   { mes: "Jun", saldo: 3200, gastoReal: 2600, credito: 900 },
   { mes: "Jul", saldo: 4060, gastoReal: 3140, credito: 1240 },
 ];
-const planned = [
-  { name: "Abr", planejado: 3000, real: 2600, saldo: 400 },
-  { name: "Mai", planejado: 3200, real: 3300, saldo: -100 },
-  { name: "Jun", planejado: 3400, real: 2900, saldo: 500 },
-  { name: "Jul", planejado: 4300, real: 3140, saldo: 1160 },
-];
-const CC = { saldo: "#6C5DD3", gastoReal: "#FF754C", credito: "#87E344" };
+const CAT_COLORS = ["#6C5DD3", "#87E344", "#D822E3", "#17E3B9", "#F4A74B", "#F45252"];
+const PM_COLORS = ["#6C5DD3", "#87E344", "#17E3B9", "#F4A74B", "#F45252", "#00B8D9"];
+const categorias = [
+  { name: "Compras", value: 1120 },
+  { name: "Moradia", value: 900 },
+  { name: "Alimentação", value: 740 },
+  { name: "Transporte", value: 505 },
+  { name: "Lazer", value: 220 },
+].map((c, i) => ({ ...c, fill: CAT_COLORS[i % CAT_COLORS.length] }));
+const metodos = [
+  { name: "Pix", value: 2100 },
+  { name: "Crédito", value: 1240 },
+  { name: "Débito", value: 800 },
+  { name: "Dinheiro", value: 300 },
+].map((m, i) => ({ ...m, fill: PM_COLORS[i % PM_COLORS.length] }));
 
 const METRICS = [
   { icon: <RiseOutlined />, label: "Entradas no período", value: 7200, color: colors.success, desc: "Tudo o que entrou no caixa no período filtrado." },
@@ -35,24 +53,14 @@ const METRICS = [
 
 const card: React.CSSProperties = { background: colors.white, borderRadius: radius.md, boxShadow: shadow.card, border: `1px solid ${colors.line}`, fontFamily: FONT };
 
-const EvolutionChart: React.FC = () => (
-  <ComposedChart width={700} height={240} data={monthly}>
-    <defs>
-      <linearGradient id="anEvo" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="5%" stopColor={CC.saldo} stopOpacity={0.12} />
-        <stop offset="95%" stopColor={CC.saldo} stopOpacity={0} />
-      </linearGradient>
-    </defs>
-    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#f0f0f0" />
-    <XAxis dataKey="mes" axisLine={false} tickLine={false} tick={{ fill: colors.muted, fontSize: 13 }} />
-    <YAxis hide />
-    <Area type="monotone" dataKey="saldo" stroke={CC.saldo} strokeWidth={3} fill="url(#anEvo)" isAnimationActive={false} dot={{ r: 3, fill: CC.saldo, strokeWidth: 0 }} />
-    <Line type="monotone" dataKey="gastoReal" stroke={CC.gastoReal} strokeWidth={2.5} isAnimationActive={false} dot={{ r: 3, fill: CC.gastoReal, strokeWidth: 0 }} />
-    <Line type="monotone" dataKey="credito" stroke={CC.credito} strokeWidth={2.5} isAnimationActive={false} dot={{ r: 3, fill: CC.credito, strokeWidth: 0 }} />
-  </ComposedChart>
+/** Envolve um container de gráfico real dando-lhe elevação (o container já traz o card branco interno). */
+const ChartCell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ borderRadius: radius.md, boxShadow: shadow.card, border: `1px solid ${colors.line}`, overflow: "hidden", fontFamily: FONT }}>
+    {children}
+  </div>
 );
 
-/** Tela Análises — resumo do período + gráficos reais. */
+/** Tela Análises — usa os componentes de gráfico REAIS do sistema (com dados mockados). */
 export const SceneAnalisesFull: React.FC = () => (
   <AbsoluteFill>
     <AntdProviders>
@@ -79,18 +87,25 @@ export const SceneAnalisesFull: React.FC = () => (
               ))}
             </div>
 
-            {/* gráficos */}
+            {/* gráficos reais */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-              <PlannedSpendingByRealSpendingChartContainer data={planned} />
-              <div style={{ ...card, padding: "20px 24px" }}>
-                <h4 style={{ margin: "0 0 8px", fontSize: 18, color: colors.ink }}>Evolução financeira no período</h4>
-                <div style={{ overflow: "hidden" }}><EvolutionChart /></div>
-              </div>
+              <ChartCell>
+                <PlannedSpendingByRealSpendingChartContainer data={plannedVsReal} />
+              </ChartCell>
+              <ChartCell>
+                <AnalysesByMonthChartContainer title="Evolução financeira no período" data={evolucao} />
+              </ChartCell>
+              <ChartCell>
+                <ExpensesByCategoryChartContainer title="Categorias no período" data={categorias} />
+              </ChartCell>
+              <ChartCell>
+                <PaymentMethodUsageChartContainer title="Métodos de pagamento" data={metodos} />
+              </ChartCell>
             </div>
           </div>
         </PageReveal>
       </RealShell>
-      <PageCallout badge="ANÁLISES" title="Enxergue sua saúde financeira" desc="Resumo do período, planejado × real e a evolução — em gráficos claros." />
+      <HeadlineBeat title="Enxergue sua saúde financeira" subtitle="Resumo do período, planejado × real e a evolução — em gráficos claros." accentFrom={2} />
     </AntdProviders>
   </AbsoluteFill>
 );

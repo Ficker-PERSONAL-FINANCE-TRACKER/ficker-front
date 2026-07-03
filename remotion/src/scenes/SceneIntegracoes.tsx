@@ -5,6 +5,7 @@ import { SendOutlined, WhatsAppOutlined } from "@ant-design/icons";
 import { AntdProviders } from "../components/AntdProviders";
 import { RealShell } from "../components/RealShell";
 import { PageReveal } from "../components/PageBits";
+import { HeadlineBeat } from "../components/HeadlineBeat";
 import { Cursor } from "../components/Cursor";
 import { colors, radius, shadow } from "../theme";
 import { FONT } from "../fonts";
@@ -27,11 +28,12 @@ export const SceneIntegracoes: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
 
-  const cx = interpolate(frame, [24, 52], [width * 0.85, 1148], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cy = interpolate(frame, [24, 52], [820, 330], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const press = interpolate(frame, [52, 60, 70], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const dim = interpolate(frame, [58, 74], [0, 0.5], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const modalIn = spring({ frame: frame - 62, fps, config: { damping: 18, mass: 0.8 }, durationInFrames: 22 });
+  // a demo do modal começa após o beat de headline se dissolver (~frame 132)
+  const cx = interpolate(frame, [134, 162], [width * 0.85, 1148], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const cy = interpolate(frame, [134, 162], [820, 330], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const press = interpolate(frame, [162, 170, 180], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const dim = interpolate(frame, [168, 184], [0, 0.5], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const modalIn = spring({ frame: frame - 172, fps, config: { damping: 18, mass: 0.8 }, durationInFrames: 22 });
 
   return (
     <AbsoluteFill>
@@ -45,9 +47,9 @@ export const SceneIntegracoes: React.FC = () => {
           </PageReveal>
         </RealShell>
 
-        {/* modal WhatsApp */}
-        <AbsoluteFill style={{ background: "#11142D", opacity: dim, pointerEvents: "none" }} />
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        {/* modal WhatsApp — backdrop acima da sidebar (sidebar por baixo, como no app real) */}
+        <AbsoluteFill style={{ background: "#11142D", opacity: dim, pointerEvents: "none", zIndex: 40 }} />
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", zIndex: 50 }}>
           <div style={{ width: 520, background: colors.white, borderRadius: radius.lg, boxShadow: shadow.float, opacity: modalIn, transform: `scale(${interpolate(modalIn, [0, 1], [0.92, 1])})`, fontFamily: FONT, overflow: "hidden" }}>
             <div style={{ padding: "20px 26px", borderBottom: `1px solid ${colors.line}`, fontSize: 20, fontWeight: 800, color: colors.ink }}>Vincular conta no WhatsApp</div>
             <div style={{ padding: "24px 26px", textAlign: "center" }}>
@@ -73,6 +75,8 @@ export const SceneIntegracoes: React.FC = () => {
         </AbsoluteFill>
 
         <Cursor x={cx} y={cy} press={press} />
+
+        <HeadlineBeat title="Seu financeiro no WhatsApp e Telegram" subtitle="Registre transações, consulte o saldo e receba alertas direto no seu mensageiro." accentFrom={3} />
       </AntdProviders>
     </AbsoluteFill>
   );

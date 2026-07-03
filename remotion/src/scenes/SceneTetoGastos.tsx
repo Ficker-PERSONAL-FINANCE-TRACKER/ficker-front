@@ -4,7 +4,8 @@ import { Progress, Button } from "antd";
 import { EditOutlined, RestOutlined, CarOutlined, HomeOutlined, CoffeeOutlined, ShoppingOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import { AntdProviders } from "../components/AntdProviders";
 import { RealShell } from "../components/RealShell";
-import { PeriodLabel, FilterBtn, PageCallout, PageReveal } from "../components/PageBits";
+import { PeriodLabel, FilterBtn, PageReveal } from "../components/PageBits";
+import { HeadlineBeat } from "../components/HeadlineBeat";
 import { colors, radius, shadow } from "../theme";
 import { FONT } from "../fonts";
 
@@ -62,7 +63,7 @@ export const SceneTetoGastos: React.FC = () => (
           </div>
         </PageReveal>
       </RealShell>
-      <PageCallout badge="TETO DE GASTOS" title="Um limite por categoria" desc="Defina o teto de cada categoria e veja o consumo — verde, amarelo ou vermelho." />
+      <HeadlineBeat title="Um limite por categoria" subtitle="Defina o teto de cada categoria e veja o consumo — verde, amarelo ou vermelho." accentFrom={2} />
     </AntdProviders>
   </AbsoluteFill>
 );
