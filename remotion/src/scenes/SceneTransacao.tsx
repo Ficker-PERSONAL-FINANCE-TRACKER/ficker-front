@@ -4,7 +4,7 @@ import { Form, Input, InputNumber, Select, DatePicker, Checkbox, Button } from "
 import { DollarOutlined, CheckCircleFilled } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { currencyFormatter, currencyParser } from "@/utils/currencyFormatter";
-import { AppShell } from "../components/AppShell";
+import { RealShell } from "../components/RealShell";
 import { AntdProviders } from "../components/AntdProviders";
 import { Cursor } from "../components/Cursor";
 import { colors, radius, shadow } from "../theme";
@@ -31,7 +31,7 @@ export const SceneTransacao: React.FC = () => {
   return (
     <AbsoluteFill>
       <AntdProviders>
-        <AppShell active="entradas" title="Entradas">
+        <RealShell pathname="/EnterTransaction" title="Entradas">
           <div style={{ opacity: 0.5 }}>
             {[0, 1, 2, 3].map((i) => (
               <div key={i} style={{ display: "flex", gap: 16, alignItems: "center", padding: "18px 0", borderBottom: `1px solid ${colors.line}` }}>
@@ -41,7 +41,7 @@ export const SceneTransacao: React.FC = () => {
               </div>
             ))}
           </div>
-        </AppShell>
+        </RealShell>
 
         {/* backdrop */}
         <AbsoluteFill style={{ background: "rgba(17,20,45,0.35)", opacity: modalIn }} />

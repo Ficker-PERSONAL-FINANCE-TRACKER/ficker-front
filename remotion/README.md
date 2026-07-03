@@ -27,21 +27,33 @@ Render de um frame estático (revisar uma cena):
 npx remotion still remotion/src/index.ts FickerPromo out/frame.png --frame=209
 ```
 
-## Roteiro (revisado)
+## Roteiro (~1:33 — walkthrough pelas telas reais)
 
-| # | Cena | Componentes reais? |
-|---|------|--------------------|
-| 1 | Abertura da marca | custom |
-| 2 | Headline "do cadê meu dinheiro? ao controle total" | custom |
-| 3 | **Resumo** (dashboard) | ✅ `MyCategoriesList`, `LastTransactionsList`, recharts, sidebar/ícones reais |
-| 4 | **Adicionar transação** (modal) | ✅ antd `Form/DatePicker/Select/InputNumber` + `currencyFormatter` real |
-| 5 | **Meus cartões** | ✅ visual de cartão real (gradiente + bandeira) |
-| 6 | **Análises** | ✅ `PlannedSpendingByRealSpendingChart` real + recharts |
-| 7 | **Objetivos** | ✅ antd `Progress`/`Tag` |
-| 8 | Frase de valor "Fim do mês sem surpresas" | custom |
-| 9 | Encerramento + CTA | custom |
+Cada tela é uma página REAL do app (sidebar `CustomMenu` de verdade com o item correto
+ativo + o conteúdo idêntico ao sistema) + um `Callout` explicando.
 
-Ordem e durações ficam em `SCENES` (`src/FickerVideo.tsx`); a duração total é recalculada.
+| # | Cena | Tela real |
+|---|------|-----------|
+| 1–2 | Abertura + Headline | custom |
+| 3 | **Início** (painel) | `RealDashboardBody` (Ações rápidas, Saldo, Teto, Objetivos, Cartões, Categorias, Transações) |
+| 4 | **Entradas** | tabela (busca, Nova entrada, Filtrar, paginação) |
+| 5 | **Adicionar transação** | modal antd `Form` + `currencyFormatter` real |
+| 6 | **Análises** | tabs + 4 métricas + `PlannedSpendingByRealSpendingChart` + evolução |
+| 7 | **Meus cartões** | cartões reais (fatura, vencimento, bandeira) |
+| 8 | **Integrações** | cards Telegram/WhatsApp + modal com **QR Code** |
+| 9 | **Objetivos** | metas com `Progress` + aporte mensal |
+| 10 | **Teto de gastos** | cartões de categoria com consumo (verde/amarelo/vermelho) |
+| 11 | **LGPD / seus dados** | menu 3 pontinhos (Exportar Dados / Excluir conta) |
+| 12–13 | Frase de valor + CTA | custom |
+
+Cada item do menu é destacado corretamente porque o shim de `usePathname` lê
+`globalThis.__fickerPath`, definido por `RealShell` (`pathname="/analysis"` etc.).
+
+### Estabilidade (sem "tremor")
+Animações de terceiros não sincronizam com os frames do Remotion e causavam tremor. Corrigido:
+- **framer-motion** (alerta "Tudo certo"): `MotionConfig transition={{duration:0}}` em `AntdProviders` → estado final imediato.
+- **recharts**: gráficos com tamanho fixo (`AreaChart width/height`, sem `ResponsiveContainer`) e `isAnimationActive={false}`.
+- **sem zoom por `scale`**: as telas entram só com opacidade/translate (o `transform: scale` animado sobre texto/gráfico era a maior fonte de shimmer).
 
 ## Arquitetura da integração
 
