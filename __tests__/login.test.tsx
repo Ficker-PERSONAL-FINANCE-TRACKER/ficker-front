@@ -8,7 +8,7 @@ describe("Login.tsx", () => {
     render(<Login />);
     const email = screen.getByLabelText("Email");
     const password = screen.getByLabelText("Senha");
-    const button = screen.getByRole("button");
+    const button = screen.getByRole("button", { name: "Entrar" });
 
     fireEvent.click(button);
     expect(email).toBeRequired();

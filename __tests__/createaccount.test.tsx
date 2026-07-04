@@ -21,15 +21,15 @@ describe("Create Account page", () => {
     const email = screen.getByLabelText("Email");
     const password = screen.getByLabelText("Senha");
     const confirmPassword = screen.getByLabelText("Confirmar Senha");
-    const button = screen.getByRole("button");
+    const button = screen.getByRole("button", { name: "Cadastrar" });
 
     fireEvent.change(name, { target: { value: "teste" } });
     fireEvent.change(email, { target: { value: "teste@teste.com" } });
     fireEvent.change(password, { target: { value: "1234" } });
     fireEvent.change(confirmPassword, { target: { value: "1235" } });
 
-    fireEvent.click(button);
-    const errorMessage = screen.getByText("*As senhas precisam ser iguais");
+    fireEvent.submit(button.closest("form")!);
+    const errorMessage = screen.getByText("As senhas precisam ser iguais");
 
     expect(errorMessage).toBeInTheDocument();
   });

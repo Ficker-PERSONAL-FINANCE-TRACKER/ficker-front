@@ -1,17 +1,351 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="4" failures="0" errors="0" time="2.924">
-  <testsuite name="Login.tsx" errors="0" failures="0" skipped="0" timestamp="2024-03-27T19:30:34" time="1.289" tests="1">
-    <testcase classname="Login.tsx should show required message if the field is empty" name="Login.tsx should show required message if the field is empty" time="0.1">
+<testsuites name="jest tests" tests="4" failures="1" errors="0" time="8.505">
+  <testsuite name="Login.tsx" errors="0" failures="0" skipped="0" timestamp="2026-07-04T18:27:09" time="3.717" tests="1">
+    <testcase classname="Login.tsx should show required message if the field is empty" name="Login.tsx should show required message if the field is empty" time="0.187">
     </testcase>
   </testsuite>
-  <testsuite name="Create Account page" errors="0" failures="0" skipped="0" timestamp="2024-03-27T19:30:34" time="1.301" tests="2">
-    <testcase classname="Create Account page should be required" name="Create Account page should be required" time="0.046">
+  <testsuite name="Create Account page" errors="0" failures="1" skipped="0" timestamp="2026-07-04T18:27:09" time="3.951" tests="2">
+    <testcase classname="Create Account page should be required" name="Create Account page should be required" time="0.095">
     </testcase>
-    <testcase classname="Create Account page The password should be equal" name="Create Account page The password should be equal" time="0.079">
+    <testcase classname="Create Account page The password should be equal" name="Create Account page The password should be equal" time="0.221">
+      <failure>TestingLibraryElementError: Found multiple elements with the text: As senhas precisam ser iguais
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;li
+  style=&quot;color: rgb(207, 19, 34);&quot;
+&gt;
+  As senhas precisam ser iguais
+&lt;/li&gt;
+
+Ignored nodes: comments, script, style
+&lt;span
+  style=&quot;display: block;&quot;
+&gt;
+  As senhas precisam ser iguais
+&lt;/span&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div&gt;
+      &lt;div
+        style=&quot;background: rgb(255, 255, 255); padding: 10px; align-items: center;&quot;
+      &gt;
+        &lt;a
+          href=&quot;/&quot;
+          style=&quot;background: rgb(255, 255, 255); padding: 10px; align-items: center;&quot;
+        &gt;
+          &lt;img
+            alt=&quot;Logo&quot;
+            data-nimg=&quot;1&quot;
+            decoding=&quot;async&quot;
+            height=&quot;27&quot;
+            loading=&quot;lazy&quot;
+            src=&quot;/_next/image?url=%2Flogo.png&amp;w=384&amp;q=75&quot;
+            srcset=&quot;/_next/image?url=%2Flogo.png&amp;w=256&amp;q=75 1x, /_next/image?url=%2Flogo.png&amp;w=384&amp;q=75 2x&quot;
+            style=&quot;color: transparent;&quot;
+            width=&quot;130&quot;
+          /&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div
+        style=&quot;display: flex; justify-content: center; margin-top: 20px; width: 100%;&quot;
+      &gt;
+        &lt;div
+          style=&quot;width: 100%; max-width: 450px; padding: 0px 20px;&quot;
+        &gt;
+          &lt;div
+            class=&quot;ant-alert ant-alert-error ant-alert-with-description css-dev-only-do-not-override-fpg3f5&quot;
+            data-show=&quot;true&quot;
+            role=&quot;alert&quot;
+          &gt;
+            &lt;span
+              aria-label=&quot;close-circle&quot;
+              class=&quot;anticon anticon-close-circle ant-alert-icon&quot;
+              role=&quot;img&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                data-icon=&quot;close-circle&quot;
+                fill=&quot;currentColor&quot;
+                fill-rule=&quot;evenodd&quot;
+                focusable=&quot;false&quot;
+                height=&quot;1em&quot;
+                viewBox=&quot;64 64 896 896&quot;
+                width=&quot;1em&quot;
+              &gt;
+                &lt;path
+                  d=&quot;M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z&quot;
+                /&gt;
+              &lt;/svg&gt;
+            &lt;/span&gt;
+            &lt;div
+              class=&quot;ant-alert-content&quot;
+            &gt;
+              &lt;div
+                class=&quot;ant-alert-message&quot;
+              &gt;
+                Verifique os campos abaixo
+              &lt;/div&gt;
+              &lt;div
+                class=&quot;ant-alert-description&quot;
+              &gt;
+                &lt;ul
+                  style=&quot;margin: 0px; padding-left: 20px;&quot;
+                &gt;
+                  &lt;li
+                    style=&quot;color: rgb(207, 19, 34);&quot;
+                  &gt;
+                    As senhas precisam ser iguais
+                  &lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;ant-alert-close-icon&quot;
+              tabindex=&quot;0&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-label=&quot;close&quot;
+                class=&quot;anticon anticon-close&quot;
+                role=&quot;img&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  data-icon=&quot;close&quot;
+                  fill=&quot;currentColor&quot;
+                  fill-rule=&quot;evenodd&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;1em&quot;
+                  viewBox=&quot;64 64 896 896&quot;
+                  width=&quot;1em&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z&quot;
+                  /&gt;
+                &lt;/svg&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        class=&quot;container&quot;
+      &gt;
+        &lt;form
+          class=&quot;form&quot;
+        &gt;
+          &lt;h2
+            style=&quot;text-align: center;&quot;
+          &gt;
+            Cadastrar
+          &lt;/h2&gt;
+          &lt;label
+            for=&quot;name&quot;
+            style=&quot;margin-bottom: 5px;&quot;
+          &gt;
+            Nome
+          &lt;/label&gt;
+          &lt;input
+            class=&quot;input&quot;
+            id=&quot;name&quot;
+            required=&quot;&quot;
+            type=&quot;text&quot;
+            value=&quot;teste&quot;
+          /&gt;
+          &lt;label
+            for=&quot;email&quot;
+            style=&quot;margin-bottom: 5px;&quot;
+          &gt;
+            Email
+          &lt;/label&gt;
+          &lt;input
+            class=&quot;input&quot;
+            id=&quot;email&quot;
+            required=&quot;&quot;
+            type=&quot;email&quot;
+            value=&quot;teste@teste.com&quot;
+          /&gt;
+          &lt;label
+            for=&quot;password&quot;
+            style=&quot;margin-bottom: 5px;&quot;
+          &gt;
+            Senha
+          &lt;/label&gt;
+          &lt;div
+            class=&quot;wrapper&quot;
+          &gt;
+            &lt;input
+              class=&quot;input&quot;
+              id=&quot;password&quot;
+              required=&quot;&quot;
+              type=&quot;password&quot;
+              value=&quot;1234&quot;
+            /&gt;
+            &lt;button
+              aria-label=&quot;Mostrar senha&quot;
+              class=&quot;toggle&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-label=&quot;eye&quot;
+                class=&quot;anticon anticon-eye&quot;
+                role=&quot;img&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  data-icon=&quot;eye&quot;
+                  fill=&quot;currentColor&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;1em&quot;
+                  viewBox=&quot;64 64 896 896&quot;
+                  width=&quot;1em&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M942.2 486.2C847.4 286.5 704.1 186 512 186c-192.2 0-335.4 100.5-430.2 300.3a60.3 60.3 0 000 51.5C176.6 737.5 319.9 838 512 838c192.2 0 335.4-100.5 430.2-300.3 7.7-16.2 7.7-35 0-51.5zM512 766c-161.3 0-279.4-81.8-362.7-254C232.6 339.8 350.7 258 512 258c161.3 0 279.4 81.8 362.7 254C791.5 684.2 673.4 766 512 766zm-4-430c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176zm0 288c-61.9 0-112-50.1-112-112s50.1-112 112-112 112 50.1 112 112-50.1 112-112 112z&quot;
+                  /&gt;
+                &lt;/svg&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;label
+            for=&quot;confirmPassword&quot;
+            style=&quot;margin-bottom: 5px;&quot;
+          &gt;
+            Confirmar Senha
+          &lt;/label&gt;
+          &lt;div
+            class=&quot;wrapper&quot;
+          &gt;
+            &lt;input
+              class=&quot;input&quot;
+              id=&quot;confirmPassword&quot;
+              required=&quot;&quot;
+              style=&quot;border-color: #ee4848; box-shadow: 0 0 5px rgba(238, 72, 72, 0.5); background-color: rgb(255, 240, 240);&quot;
+              type=&quot;password&quot;
+              value=&quot;1235&quot;
+            /&gt;
+            &lt;button
+              aria-label=&quot;Mostrar senha&quot;
+              class=&quot;toggle&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-label=&quot;eye&quot;
+                class=&quot;anticon anticon-eye&quot;
+                role=&quot;img&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  data-icon=&quot;eye&quot;
+                  fill=&quot;currentColor&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;1em&quot;
+                  viewBox=&quot;64 64 896 896&quot;
+                  width=&quot;1em&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M942.2 486.2C847.4 286.5 704.1 186 512 186c-192.2 0-335.4 100.5-430.2 300.3a60.3 60.3 0 000 51.5C176.6 737.5 319.9 838 512 838c192.2 0 335.4-100.5 430.2-300.3 7.7-16.2 7.7-35 0-51.5zM512 766c-161.3 0-279.4-81.8-362.7-254C232.6 339.8 350.7 258 512 258c161.3 0 279.4 81.8 362.7 254C791.5 684.2 673.4 766 512 766zm-4-430c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176zm0 288c-61.9 0-112-50.1-112-112s50.1-112 112-112 112 50.1 112 112-50.1 112-112 112z&quot;
+                  /&gt;
+                &lt;/svg&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            style=&quot;color: rgb(238, 72, 72); font-size: 12px; margin-top: -15px; margin-bottom: 15px;&quot;
+          &gt;
+            &lt;span
+              style=&quot;display: block;&quot;
+            &gt;
+              As senhas precisam ser iguais
+            &lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div
+            style=&quot;display: flex; align-items: center; margin-bottom: 15px; margin-top: 10px;&quot;
+          &gt;
+            &lt;input
+              id=&quot;terms&quot;
+              required=&quot;&quot;
+              style=&quot;margin-right: 8px;&quot;
+              type=&quot;checkbox&quot;
+            /&gt;
+            &lt;label
+              for=&quot;terms&quot;
+              style=&quot;font-size: 14px;&quot;
+            &gt;
+              Eu concordo com os 
+              &lt;a
+                href=&quot;/termos-de-uso&quot;
+                style=&quot;color: rgb(24, 144, 255); text-decoration: none;&quot;
+                target=&quot;_blank&quot;
+              &gt;
+                Termos de Uso
+              &lt;/a&gt;
+               e 
+              &lt;a
+                href=&quot;/politica-de-privacidade&quot;
+                style=&quot;color: rgb(24, 144, 255); text-decoration: none;&quot;
+                target=&quot;_blank&quot;
+              &gt;
+                Política de Privacidade
+              &lt;/a&gt;
+              .
+            &lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div
+            style=&quot;display: flex; justify-content: center; flex-direction: column; align-items: center;&quot;
+          &gt;
+            &lt;button
+              class=&quot;button&quot;
+              type=&quot;submit&quot;
+            &gt;
+              Cadastrar
+            &lt;/button&gt;
+            &lt;a
+              href=&quot;/login&quot;
+              style=&quot;text-decoration: none;&quot;
+            &gt;
+              &lt;p
+                style=&quot;font-size: 14px; margin-top: 20px; color: black;&quot;
+              &gt;
+                Já possui cadastro?
+              &lt;/p&gt;
+            &lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+    at Object.getElementError (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\@testing-library\dom\dist\config.js:37:19)
+    at getElementError (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\@testing-library\dom\dist\query-helpers.js:20:35)
+    at getMultipleElementsFoundError (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\@testing-library\dom\dist\query-helpers.js:23:10)
+    at C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\@testing-library\dom\dist\query-helpers.js:55:13
+    at C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\@testing-library\dom\dist\query-helpers.js:95:19
+    at Object.getByText (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\__tests__\createaccount.test.tsx:32:33)
+    at Promise.then.completed (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\utils.js:300:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\utils.js:233:10)
+    at _callCircusTest (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\run.js:315:40)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at _runTest (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\run.js:251:3)
+    at _runTestsForDescribeBlock (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\run.js:125:9)
+    at _runTestsForDescribeBlock (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\run.js:120:9)
+    at run (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\run.js:70:3)
+    at runAndTransformResultsToJestFormat (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-runner\build\runTest.js:444:34)
+    at Object.worker (C:\Users\John Amorim\Documents\John Amorim\TCC\ficker-front\node_modules\jest-runner\build\testWorker.js:106:12)</failure>
     </testcase>
   </testsuite>
-  <testsuite name="Modal" errors="0" failures="0" skipped="0" timestamp="2024-03-27T19:30:34" time="2.131" tests="1">
-    <testcase classname="Modal Fields should be required" name="Modal Fields should be required" time="0.612">
+  <testsuite name="Modal" errors="0" failures="0" skipped="0" timestamp="2026-07-04T18:27:09" time="5.792" tests="1">
+    <testcase classname="Modal Fields should be required" name="Modal Fields should be required" time="1.029">
     </testcase>
   </testsuite>
 </testsuites>

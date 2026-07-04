@@ -6,6 +6,7 @@ import { useState } from "react";
 import { getApiErrorMessage, request } from "@/service/api";
 import { AxiosError } from "axios";
 import { message as msg, Alert } from "antd";
+import PasswordInput from "@/components/PasswordInput";
 
 const CreateAccountPage = () => {
   const [name, setName] = useState<string>("");
@@ -151,8 +152,7 @@ const CreateAccountPage = () => {
           <label htmlFor="password" style={{ marginBottom: 5 }}>
             Senha
           </label>
-          <input
-            type="password"
+          <PasswordInput
             id="password"
             value={password}
             required
@@ -176,8 +176,7 @@ const CreateAccountPage = () => {
           <label htmlFor="confirmPassword" style={{ marginBottom: 5 }}>
             Confirmar Senha
           </label>
-          <input
-            type="password"
+          <PasswordInput
             id="confirmPassword"
             required
             value={confirmPassword}

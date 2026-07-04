@@ -6,6 +6,7 @@ import { request } from "@/service/api";
 import Link from "next/link";
 import { Alert } from "antd";
 import MainContext from "@/context";
+import PasswordInput from "@/components/PasswordInput";
 
 export default function Login() {
   const [email, setEmail] = useState<string>("");
@@ -126,8 +127,7 @@ export default function Login() {
           <label htmlFor="password" style={{ marginBottom: 5 }}>
             Senha
           </label>
-          <input
-            type="password"
+          <PasswordInput
             id="password"
             required
             className={styles.input}
