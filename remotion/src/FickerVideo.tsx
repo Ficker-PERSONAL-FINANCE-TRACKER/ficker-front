@@ -17,6 +17,7 @@ import { SceneTransacao } from "./scenes/SceneTransacao";
 import { SceneAnalisesFull } from "./scenes/SceneAnalisesFull";
 import { SceneCartoesPage } from "./scenes/SceneCartoesPage";
 import { SceneIntegracoes } from "./scenes/SceneIntegracoes";
+import { SceneWhatsappEntrada } from "./scenes/SceneWhatsappEntrada";
 import { SceneObjetivosPage } from "./scenes/SceneObjetivosPage";
 import { SceneTetoGastos } from "./scenes/SceneTetoGastos";
 import { SceneLGPD } from "./scenes/SceneLGPD";
@@ -34,6 +35,7 @@ const SCENES: SceneDef[] = [
   { Comp: SceneAnalisesFull, d: 275 }, //  Análises
   { Comp: SceneCartoesPage, d: 210 }, //  Meus cartões (página)
   { Comp: SceneIntegracoes, d: 290 }, //  Integrações (WhatsApp + QR)
+  { Comp: SceneWhatsappEntrada, d: 320 }, //  Lançar gastos pelo WhatsApp (chat do bot)
   { Comp: SceneObjetivosPage, d: 210 }, //  Objetivos (página)
   { Comp: SceneTetoGastos, d: 235 }, //  Teto de gastos (página)
   { Comp: SceneLGPD, d: 310 }, //  LGPD / seus dados

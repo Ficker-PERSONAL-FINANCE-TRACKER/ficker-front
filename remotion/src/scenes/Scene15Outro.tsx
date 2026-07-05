@@ -8,7 +8,7 @@ import { FONT } from "../fonts";
 /** Cena 15 — Encerramento com logo e CTA. */
 export const Scene15Outro: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
 
   const logoIn = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 34 });
   const logoScale = interpolate(logoIn, [0, 1], [0.8, 1]) * (1 + Math.sin(frame / 18) * 0.014);
@@ -17,10 +17,8 @@ export const Scene15Outro: React.FC = () => {
   const ctaIn = spring({ frame: frame - 44, fps, config: { damping: 200 }, durationInFrames: 26 });
   const ctaPulse = 1 + Math.max(0, Math.sin((frame - 70) / 8)) * 0.03;
 
-  const outOpacity = interpolate(frame, [durationInFrames - 24, durationInFrames], [1, 0], { extrapolateLeft: "clamp" });
-
   return (
-    <AbsoluteFill style={{ opacity: outOpacity }}>
+    <AbsoluteFill>
       <GradientBackground tint="lavender" />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 34 }}>
         <div style={{ transform: `scale(${logoScale})`, opacity: logoIn }}>

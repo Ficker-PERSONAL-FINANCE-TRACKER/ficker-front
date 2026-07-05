@@ -34,6 +34,13 @@ function naturalRect(el: HTMLElement): Rect {
   let y = 0;
   let node: HTMLElement | null = el;
   while (node) {
+    // O Remotion mantém um portal off-screen (position:fixed em top:-999999px,
+    // ver remotion/portal-node) que aparece no topo da cadeia de offsetParent
+    // durante a medição. Sem parar aqui, esse offset gigante corromperia o Y e
+    // jogaria a câmera/holofote pra fora da tela. Os AbsoluteFill intermediários
+    // ficam em (0,0), então parar no primeiro ancestral fixed preserva a posição
+    // natural do card dentro da composição.
+    if (window.getComputedStyle(node).position === "fixed") break;
     x += node.offsetLeft;
     y += node.offsetTop;
     node = node.offsetParent as HTMLElement | null;

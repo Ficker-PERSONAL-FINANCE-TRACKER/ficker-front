@@ -60,7 +60,7 @@ export const SceneEntradas: React.FC = () => {
             <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 8 }}>
               <TextReveal text={"Do “cadê meu salário?”"} startAt={6} stagger={5} style={headlineStyle} />
               <TextReveal
-                text={"ao registro em um clique."}
+                text={"ao registro fácil de gastos."}
                 startAt={28}
                 stagger={5}
                 style={headlineStyle}

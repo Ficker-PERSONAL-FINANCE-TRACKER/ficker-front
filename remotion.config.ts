@@ -28,6 +28,9 @@ Config.overrideWebpackConfig((currentConfig) => {
         ...(config.resolve?.alias ?? {}),
         // alias do app real
         "@": path.join(process.cwd(), "src"),
+        // fixa o breakpoint em desktop (xxl): os componentes reais não devem
+        // "responder" à janela do Studio, e sim aos 1920px da composição.
+        "use-media-antd-query": shim("use-media-antd-query.ts"),
         // shims para APIs exclusivas do Next
         "next/image": shim("next-image.tsx"),
         "next/link": shim("next-link.tsx"),
